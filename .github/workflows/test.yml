@@ -1,17 +1,32 @@
 name: AgentProof
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  verify:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -v
+  report:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v
-      - run: python agentproof.py demo || test $? -eq 1
+      - name: Confirm the demo catches the missing PDF
+        run: |
+          status=0
+          python agentproof.py demo || status=$?
+          test "$status" -eq 1
       - run: python -m pip install playwright && python -m playwright install --with-deps chromium
       - run: python docs/check_layout.py
       - uses: actions/upload-artifact@v4

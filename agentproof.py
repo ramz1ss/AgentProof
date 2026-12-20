@@ -10,10 +10,28 @@ from html import escape
 from pathlib import Path
 
 
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def strict_json(raw):
+    def reject(value):
+        raise ValueError(f"Invalid JSON number: {value}")
+
+    return json.loads(raw, object_pairs_hook=unique_keys, parse_constant=reject)
+
+
 def state(raw):
     try:
-        data = json.loads(raw)
+        data = strict_json(raw)
     except ValueError:
+        if raw.lstrip().startswith(("{", "[")):
+            return "unknown"
         matches = re.findall(r"(?im)^\s*(?:task )?(?:state|status)\s*[:=]\s*([\w-]+)\s*$", raw)
     else:
         matches = [data[k] for k in ("state", "status") if k in data] if isinstance(data, dict) else []
@@ -35,7 +53,7 @@ def collect(target, task):
     if status not in ("completed", "succeeded"):
         raise ValueError(f"Task state is {status}. Check noca task status before verifying.")
     answer = read("result").strip()
-    if not answer:
+    if answer in ("", "null", "{}", "[]", '""'):
         raise ValueError("Empty NOCA result")
     return dict(source="NOCA / " + target, task=task, status=status,
                 result=answer, events=read("events", "--limit", "20"))
@@ -55,6 +73,8 @@ def check(root, rule):
     for field in fields[kind] - {"equals"}:
         if not isinstance(rule[field], str) or not rule[field].strip():
             raise ValueError(f"Invalid {field}")
+    if kind == "sha256" and not re.fullmatch("[0-9a-f]{64}", rule["digest"]):
+        raise ValueError("Expected a lowercase 64-digit SHA-256 digest")
     item = root / path
     if not item.resolve().is_relative_to(root):
         raise ValueError("File outside evidence directory")
@@ -77,7 +97,7 @@ def check(root, rule):
         ok = row["sha256"] == rule["digest"]
     else:
         try:
-            obj = json.loads(data)
+            obj = strict_json(data)
         except (UnicodeError, ValueError):
             row["detail"] = "Invalid JSON"
             return row
@@ -142,6 +162,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.mode == "demo":
+            if any((args.root, args.rules, args.sandbox, args.task_id)):
+                parser.error("demo accepts only --out")
             base = Path(__file__).resolve().parent / "examples"
             run = dict(source="SIMULATION", task="invoice-1042", status="completed",
                        result="Invoice 1042 was saved and the PDF downloaded.",
@@ -152,7 +174,7 @@ def main(argv=None):
                 parser.error("noca requires --sandbox --task-id --root --rules")
             root, rules = args.root, args.rules
             run = collect(args.sandbox, args.task_id)
-        report = verify(run, root, json.loads(rules.read_text(encoding="utf8")))
+        report = verify(run, root, strict_json(rules.read_text(encoding="utf8")))
         args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
         (args.out / "report.json").write_text(json.dumps(report, indent=2), encoding="utf8")
         (args.out / "report.html").write_text(render(report), encoding="utf8")

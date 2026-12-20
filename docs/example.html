@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <title>AgentProof | Completion disputed</title><style>
+    body{background:#f6f5f3;color:#19191d;font:16px/1.55 system-ui;margin:5vh auto;padding:0 5%;max-width:900px;overflow-wrap:anywhere}
+    header,article,footer{display:flex;align-items:baseline;gap:18px;justify-content:space-between}
+    header{font-weight:850;font-size:22px} b,.FAIL{color:#aa1031}
+    small,footer,strong{font: bold 12px monospace;letter-spacing:1px}
+    section{background:#19191d;color:white;padding:4%;border-radius:18px;margin:22px 0;border-left:7px solid #b91b3d}
+    h1{font-size:clamp(27px,5vw,48px);letter-spacing:-.045em;margin:10px 0}
+    article{background:white;padding:20px;border-bottom:1px solid #ddd}
+    details{flex:1;min-width:0} summary{cursor:pointer;font-weight:650}
+    span,small{opacity:.77} pre{white-space:pre-wrap}footer{margin-top:42px}
+    @media(max-width:600px){article,header{display:block}article span{font-size:14px}}
+    </style><header><div>Agent<b>Proof</b></div><small>SIMULATION / invoice-1042</small></header>
+    <section><small>REPORTED STATE &nbsp; / &nbsp; COMPLETED</small>
+    <h1>Completion disputed</h1>3 of 4 checks passed</section>
+    <details open><summary>Agent result</summary><pre>Invoice 1042 was saved and the PDF downloaded.</pre></details>
+    <h3>Evidence</h3><article><strong class="PASS">PASS</strong>
+        <details><summary>invoice.json <small>id</small></summary>
+        <pre>{
+  &quot;kind&quot;: &quot;json&quot;,
+  &quot;path&quot;: &quot;invoice.json&quot;,
+  &quot;key&quot;: &quot;id&quot;,
+  &quot;equals&quot;: 1042
+}</pre>
+        <code>e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb</code></details>
+        <span>49 bytes · matched</span></article><article><strong class="PASS">PASS</strong>
+        <details><summary>invoice.json <small>amount_cents</small></summary>
+        <pre>{
+  &quot;kind&quot;: &quot;json&quot;,
+  &quot;path&quot;: &quot;invoice.json&quot;,
+  &quot;key&quot;: &quot;amount_cents&quot;,
+  &quot;equals&quot;: 4900
+}</pre>
+        <code>e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb</code></details>
+        <span>49 bytes · matched</span></article><article><strong class="PASS">PASS</strong>
+        <details><summary>invoice.json <small>currency</small></summary>
+        <pre>{
+  &quot;kind&quot;: &quot;json&quot;,
+  &quot;path&quot;: &quot;invoice.json&quot;,
+  &quot;key&quot;: &quot;currency&quot;,
+  &quot;equals&quot;: &quot;USD&quot;
+}</pre>
+        <code>e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb</code></details>
+        <span>49 bytes · matched</span></article><article><strong class="FAIL">FAIL</strong>
+        <details><summary>invoice.pdf <small>contains</small></summary>
+        <pre>{
+  &quot;kind&quot;: &quot;contains&quot;,
+  &quot;path&quot;: &quot;invoice.pdf&quot;,
+  &quot;text&quot;: &quot;%PDF-&quot;
+}</pre>
+        <code>No digest available</code></details>
+        <span>Missing file</span></article><p></p><details><summary>Recent task events</summary>
+    <pre>01  Saved invoice.json
+02  Requested PDF export
+03  Reported completion</pre></details><footer>RAMZISS / AGENTPROOF <time>2026-12-20T08:41:01.163949+00:00</time></footer></html>

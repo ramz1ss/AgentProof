@@ -1,0 +1,55 @@
+{
+  "run": {
+    "source": "SIMULATION",
+    "task": "invoice-1042",
+    "status": "completed",
+    "result": "Invoice 1042 was saved and the PDF downloaded.",
+    "events": "01  Saved invoice.json\n02  Requested PDF export\n03  Reported completion"
+  },
+  "checks": [
+    {
+      "rule": {
+        "kind": "json",
+        "path": "invoice.json",
+        "key": "id",
+        "equals": 1042
+      },
+      "passed": true,
+      "detail": "49 bytes \u00b7 matched",
+      "sha256": "e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb"
+    },
+    {
+      "rule": {
+        "kind": "json",
+        "path": "invoice.json",
+        "key": "amount_cents",
+        "equals": 4900
+      },
+      "passed": true,
+      "detail": "49 bytes \u00b7 matched",
+      "sha256": "e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb"
+    },
+    {
+      "rule": {
+        "kind": "json",
+        "path": "invoice.json",
+        "key": "currency",
+        "equals": "USD"
+      },
+      "passed": true,
+      "detail": "49 bytes \u00b7 matched",
+      "sha256": "e2067c1d98c3c7ec4939e86e76a1f3ee34de6abd550e44833bb8732caf2532bb"
+    },
+    {
+      "rule": {
+        "kind": "contains",
+        "path": "invoice.pdf",
+        "text": "%PDF-"
+      },
+      "passed": false,
+      "detail": "Missing file"
+    }
+  ],
+  "verified": false,
+  "checked_at": "2026-12-20T08:41:01.163949+00:00"
+}
