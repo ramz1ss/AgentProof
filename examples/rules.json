@@ -1,0 +1,6 @@
+[
+  {"kind":"json","path":"invoice.json","key":"id","equals":1042},
+  {"kind":"json","path":"invoice.json","key":"amount_cents","equals":4900},
+  {"kind":"json","path":"invoice.json","key":"currency","equals":"USD"},
+  {"kind":"contains","path":"invoice.pdf","text":"%PDF-"}
+]
